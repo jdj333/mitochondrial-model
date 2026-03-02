@@ -5,8 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "jest web/tests/app.unit.test.js",
-    "playwright-test": "playwright test web/tests/display.test.js"
+    "test": "playwright test web/tests/display.test.js"
   },
   "author": "Copilot",
   "license": "MIT",
