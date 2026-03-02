@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "units": "micrometer",
+    "version": "1.0",
+    "authors": ["Copilot", "Researcher"],
+    "coordinateSystem": "right-handed, Z-up"
+  },
+  "geometry": {
+    "omm": {
+      "type": "ellipsoid",
+      "center": [0, 0, 0],
+      "radii": [1.75, 0.6, 0.6],
+      "notes": "Outer mitochondrial membrane"
+    },
+    "imm": {
+      "type": "ellipsoid",
+      "center": [0, 0, 0],
+      "radii": [1.72, 0.58, 0.58],
+      "notes": "Inner mitochondrial membrane"
+    },
+    "ims": {
+      "type": "region",
+      "between": ["omm", "imm"],
+      "notes": "Intermembrane space"
+    },
+    "cristae": [
+      {"id": "cristae_1", "spline": [[1.5,0,0],[1.4,0.1,0.1],[1.3,0.2,0.2]], "notes": "Crista fold 1"},
+      {"id": "cristae_2", "spline": [[1.4,0.2,0],[1.3,0.3,0.1],[1.2,0.4,0.2]], "notes": "Crista fold 2"},
+      {"id": "cristae_3", "spline": [[1.3,0.4,0],[1.2,0.5,0.1],[1.1,0.6,0.2]], "notes": "Crista fold 3"},
+      {"id": "cristae_4", "spline": [[1.2,0.6,0],[1.1,0.7,0.1],[1.0,0.8,0.2]], "notes": "Crista fold 4"},
+      {"id": "cristae_5", "spline": [[1.1,0.8,0],[1.0,0.9,0.1],[0.9,1.0,0.2]], "notes": "Crista fold 5"},
+      {"id": "cristae_6", "spline": [[1.0,1.0,0],[0.9,1.1,0.1],[0.8,1.2,0.2]], "notes": "Crista fold 6"},
+      {"id": "cristae_7", "spline": [[0.9,1.2,0],[0.8,1.3,0.1],[0.7,1.4,0.2]], "notes": "Crista fold 7"},
+      {"id": "cristae_8", "spline": [[0.8,1.4,0],[0.7,1.5,0.1],[0.6,1.6,0.2]], "notes": "Crista fold 8"},
+      {"id": "cristae_9", "spline": [[0.7,1.6,0],[0.6,1.7,0.1],[0.5,1.8,0.2]], "notes": "Crista fold 9"},
+      {"id": "cristae_10", "spline": [[0.6,1.8,0],[0.5,1.9,0.1],[0.4,2.0,0.2]], "notes": "Crista fold 10"},
+      {"id": "cristae_11", "spline": [[-1.5,0,0],[-1.4,0.1,0.1],[-1.3,0.2,0.2]], "notes": "Crista fold 11"},
+      {"id": "cristae_12", "spline": [[-1.4,0.2,0],[-1.3,0.3,0.1],[-1.2,0.4,0.2]], "notes": "Crista fold 12"},
+      {"id": "cristae_13", "spline": [[-1.3,0.4,0],[-1.2,0.5,0.1],[-1.1,0.6,0.2]], "notes": "Crista fold 13"},
+      {"id": "cristae_14", "spline": [[-1.2,0.6,0],[-1.1,0.7,0.1],[-1.0,0.8,0.2]], "notes": "Crista fold 14"},
+      {"id": "cristae_15", "spline": [[-1.1,0.8,0],[-1.0,0.9,0.1],[-0.9,1.0,0.2]], "notes": "Crista fold 15"},
+      {"id": "cristae_16", "spline": [[-1.0,1.0,0],[-0.9,1.1,0.1],[-0.8,1.2,0.2]], "notes": "Crista fold 16"},
+      {"id": "cristae_17", "spline": [[-0.9,1.2,0],[-0.8,1.3,0.1],[-0.7,1.4,0.2]], "notes": "Crista fold 17"},
+      {"id": "cristae_18", "spline": [[-0.8,1.4,0],[-0.7,1.5,0.1],[-0.6,1.6,0.2]], "notes": "Crista fold 18"},
+      {"id": "cristae_19", "spline": [[-0.7,1.6,0],[-0.6,1.7,0.1],[-0.5,1.8,0.2]], "notes": "Crista fold 19"},
+      {"id": "cristae_20", "spline": [[-0.6,1.8,0],[-0.5,1.9,0.1],[-0.4,2.0,0.2]], "notes": "Crista fold 20"}
+    ]
+  },
+  "objects": [
+    {"id": "omm_1", "name": "Outer Membrane", "type": "membrane", "compartment": "OMM", "transform": {"pos": [0,0,0], "rot": [0,0,0], "scale": [1,1,1]}, "render": {"meshRef": "omm_mesh", "materialRef": "omm_mat"}, "bio": {"function": "Barrier and interface", "notes": "OMM"}},
+    {"id": "imm_1", "name": "Inner Membrane", "type": "membrane", "compartment": "IMM", "transform": {"pos": [0,0,0], "rot": [0,0,0], "scale": [1,1,1]}, "render": {"meshRef": "imm_mesh", "materialRef": "imm_mat"}, "bio": {"function": "Energy conversion", "notes": "IMM"}},
+    {"id": "ims_1", "name": "Intermembrane Space", "type": "region", "compartment": "IMS", "transform": {"pos": [0,0,0], "rot": [0,0,0], "scale": [1,1,1]}, "render": {"meshRef": "ims_mesh", "materialRef": "ims_mat"}, "bio": {"function": "Buffer zone", "notes": "IMS"}}
+  ],
+  "instances": {
+    "ATP_synthase": [],
+    "Complex_I": [],
+    "Complex_II": [],
+    "Complex_III": [],
+    "Complex_IV": [],
+    "mtDNA_nucleoids": [],
+    "ribosomes": [],
+    "granules": [],
+    "TOM": [],
+    "TIM": [],
+    "MICOS": []
+  },
+  "annotations": [
+    {"id": "legend", "type": "legend", "notes": "See UI legend for color and symbol meanings."},
+    {"id": "scale_bar", "type": "scale_bar", "notes": "Scale bar in micrometers."}
+  ]
+}

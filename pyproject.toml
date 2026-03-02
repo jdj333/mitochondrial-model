@@ -1,0 +1,9 @@
+[project]
+name = "mitochondrial-model"
+version = "0.1.0"
+description = "High-fidelity 3D mitochondrion model with browser viewer and Python validation."
+authors = ["Your Name <your.email@example.com>"]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+jsonschema = "^4.0.0"

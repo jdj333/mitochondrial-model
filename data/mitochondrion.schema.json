@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Mitochondrion High-Fidelity Model",
+  "type": "object",
+  "required": ["meta", "geometry", "objects", "instances", "annotations"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["units", "version", "authors", "coordinateSystem"],
+      "properties": {
+        "units": {"type": "string"},
+        "version": {"type": "string"},
+        "authors": {"type": "array", "items": {"type": "string"}},
+        "coordinateSystem": {"type": "string"}
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "required": ["omm", "imm", "ims", "cristae"],
+      "properties": {
+        "omm": {"type": "object"},
+        "imm": {"type": "object"},
+        "ims": {"type": "object"},
+        "cristae": {
+          "type": "array",
+          "items": {"type": "object"},
+          "minItems": 20,
+          "maxItems": 40
+        }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "type", "compartment", "transform", "render", "bio"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "type": {"type": "string"},
+          "compartment": {"type": "string", "enum": ["OMM", "IMM", "IMS", "MATRIX"]},
+          "transform": {
+            "type": "object",
+            "required": ["pos", "rot", "scale"],
+            "properties": {
+              "pos": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+              "rot": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+              "scale": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}
+            }
+          },
+          "render": {
+            "type": "object",
+            "required": ["meshRef", "materialRef"],
+            "properties": {
+              "meshRef": {"type": "string"},
+              "materialRef": {"type": "string"}
+            }
+          },
+          "bio": {
+            "type": "object",
+            "required": ["function", "notes"],
+            "properties": {
+              "function": {"type": "string"},
+              "notes": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "instances": {
+      "type": "object",
+      "properties": {
+        "ATP_synthase": {"type": "array", "items": {"type": "object"}, "minItems": 200},
+        "Complex_I": {"type": "array", "items": {"type": "object"}, "minItems": 100},
+        "Complex_II": {"type": "array", "items": {"type": "object"}, "minItems": 100},
+        "Complex_III": {"type": "array", "items": {"type": "object"}, "minItems": 100},
+        "Complex_IV": {"type": "array", "items": {"type": "object"}, "minItems": 100},
+        "mtDNA_nucleoids": {"type": "array", "items": {"type": "object"}, "minItems": 8},
+        "ribosomes": {"type": "array", "items": {"type": "object"}, "minItems": 150},
+        "granules": {"type": "array", "items": {"type": "object"}, "minItems": 30},
+        "TOM": {"type": "array", "items": {"type": "object"}, "minItems": 20},
+        "TIM": {"type": "array", "items": {"type": "object"}, "minItems": 20},
+        "MICOS": {"type": "array", "items": {"type": "object"}, "minItems": 30}
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "items": {"type": "object"}
+    }
+  }
+}

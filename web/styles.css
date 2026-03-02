@@ -1,0 +1,55 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8f9fa;
+}
+#viewer-container {
+  display: flex;
+  height: 100vh;
+}
+#viewer {
+  flex: 1;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  background: #222;
+}
+#info-panel {
+  width: 320px;
+  background: #fff;
+  box-shadow: -2px 0 8px rgba(0,0,0,0.07);
+  padding: 1em;
+  overflow-y: auto;
+}
+#legend ul {
+  list-style: none;
+  padding: 0;
+}
+#legend li {
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+}
+.legend-omm { width: 16px; height: 16px; background: #3498db; display: inline-block; margin-right: 8px; border-radius: 50%; }
+.legend-imm { width: 16px; height: 16px; background: #e67e22; display: inline-block; margin-right: 8px; border-radius: 50%; }
+.legend-cristae { width: 16px; height: 16px; background: #9b59b6; display: inline-block; margin-right: 8px; border-radius: 50%; }
+.legend-atp { width: 16px; height: 16px; background: #2ecc71; display: inline-block; margin-right: 8px; border-radius: 50%; }
+.legend-etc { width: 16px; height: 16px; background: #34495e; display: inline-block; margin-right: 8px; border-radius: 50%; }
+.legend-mtdna { width: 16px; height: 16px; background: #f1c40f; display: inline-block; margin-right: 8px; border-radius: 50%; }
+.legend-ribo { width: 16px; height: 16px; background: #1abc9c; display: inline-block; margin-right: 8px; border-radius: 50%; }
+.legend-granule { width: 16px; height: 16px; background: #7f8c8d; display: inline-block; margin-right: 8px; border-radius: 50%; }
+.legend-tom { width: 16px; height: 16px; background: #c0392b; display: inline-block; margin-right: 8px; border-radius: 50%; }
+.legend-tim { width: 16px; height: 16px; background: #27ae60; display: inline-block; margin-right: 8px; border-radius: 50%; }
+.legend-micos { width: 16px; height: 16px; background: #8e44ad; display: inline-block; margin-right: 8px; border-radius: 50%; }
+#scale-bar {
+  margin-top: 8px;
+  font-size: 0.95em;
+  color: #555;
+}
+#layer-toggles {
+  margin-top: 1em;
+}
+#layer-toggles label {
+  display: block;
+  margin-bottom: 4px;
+}
